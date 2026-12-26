@@ -3,7 +3,7 @@
 
 # Date constraints
 MIN_ORDER_DATE <- as.Date("2023-01-01")
-MAX_ORDER_DATE <- as.Date("2026-12-31")
+MAX_ORDER_DATE <- as.Date("2030-12-31")
 DEFAULT_DATE <- as.Date("2024-01-01")
 
 # Comment constraints
