@@ -104,15 +104,7 @@ jobs:
             stop("renv.lock is out of sync with installed packages. Please run renv::snapshot() locally.")
           }
           
-          # 2. Check code style (Point 26)
-          # We only warn here but could stop if desired
-          if (!requireNamespace("styler", quietly = TRUE)) install.packages("styler")
-          style_res <- styler::style_dir("R", dry = "on")
-          if (any(style_res$changed)) {
-            message("WARNING: Code style issues detected. Please run styler::style_dir() locally.")
-          }
-          
-          # 3. Run test suite with strict warnings
+          # 2. Run test suite with strict warnings
           library(testthat)
           results <- test_dir("tests/testthat", reporter = "summary")
           
@@ -148,6 +140,17 @@ jobs:
           df_results <- as.data.frame(results)
           if (sum(df_results$failed > 0 | df_results$error > 0) > 0) {
             stop("Tests failed!")
+          }
+        shell: Rscript {0}
+
+      # After the tests and in its own R session: installing styler can upgrade locked packages
+      - name: Check code style (warning only)
+        continue-on-error: true
+        run: |
+          if (!requireNamespace("styler", quietly = TRUE)) install.packages("styler")
+          style_res <- styler::style_dir("R", dry = "on")
+          if (any(style_res$changed)) {
+            message("WARNING: Code style issues detected. Please run styler::style_dir() locally.")
           }
         shell: Rscript {0}
 
