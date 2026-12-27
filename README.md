@@ -91,7 +91,7 @@ PoC_Cascade_Filtering/
 Rules are defined in [R/constants.R](https://github.com/mkatogui/PoC_Cascade_Filtering/blob/main/R/constants.R):
 - **Quantity**: Positive integer (scalar).
 - **Comment**: 10-20 characters (required).
-- **Order Date**: Between `2023-01-01` and `2026-12-31`.
+- **Order Date**: Between `2023-01-01` and `2030-12-31`.
 
 ---
 

@@ -39,14 +39,14 @@ test_that("is_valid_comment respects constants and existence", {
 })
 
 test_that("is_valid_order_date respects boundary conditions", {
-  # 2023-01-01 to 2026-12-31
+  # 2023-01-01 to 2030-12-31
   expect_true(is_valid_order_date(as.Date("2023-01-01")))
   expect_true(is_valid_order_date(as.Date("2024-06-01")))
-  expect_true(is_valid_order_date(as.Date("2026-12-31")))
+  expect_true(is_valid_order_date(as.Date("2030-12-31")))
 
   # Failures
   expect_false(is_valid_order_date(as.Date("2022-12-31")))
-  expect_false(is_valid_order_date(as.Date("2027-01-01")))
+  expect_false(is_valid_order_date(as.Date("2031-01-01")))
   expect_false(is_valid_order_date(NA))
   expect_false(is_valid_order_date("2024-01-01"))
 })
