@@ -143,11 +143,15 @@ jobs:
           }
         shell: Rscript {0}
 
-      # After the tests and in its own R session: installing styler can upgrade locked packages
+      # After the tests, and apart from the check: installing styler upgrades packages R has loaded
+      - name: Install styler
+        continue-on-error: true
+        run: install.packages("styler")
+        shell: Rscript {0}
+
       - name: Check code style (warning only)
         continue-on-error: true
         run: |
-          if (!requireNamespace("styler", quietly = TRUE)) install.packages("styler")
           style_res <- styler::style_dir("R", dry = "on")
           if (any(style_res$changed)) {
             message("WARNING: Code style issues detected. Please run styler::style_dir() locally.")
